@@ -47,6 +47,38 @@ The [retained Juice Shop pentest plan](threat-modeler/pentest-tasks-juice-shop-s
 is a separate beta 4 artifact targeting `http://localhost:3000`; it was not
 generated from the current assessment.
 
+## Appsec Analyzer: OWASP Juice Shop (verified run)
+
+[`appsec-analyzer/juice-shop-standard/`](appsec-analyzer/juice-shop-standard/)
+holds the output of a test-suite run of
+[appsec-analyzer](https://github.com/appsec-foundry/appsec-analyzer) against
+Juice Shop, produced by the
+[appsec-analyzer-test](https://github.com/matthiasrohr/appsec-analyzer-test)
+workflow `juice-shop-full-test-browser` on December 20, 2026. Unlike the
+assessment above, this run also verified findings against the running
+application (100 minute verification limit).
+
+- Analyzer `dev` build `125e6e13`, analysis v6, `--assessment-depth standard`,
+  `--budget 30`, profile `claude` (`claude-sonnet-5-5`)
+- Target: Juice Shop `v20.5.0` container image
+- Result: 110 findings (4 Critical, 48 High, 58 Medium), 13 verified; cost
+  about USD 18.54 and 41 minutes for the assessment
+
+Files, all named `appsec-assessment-juice-shop-standard.<ext>`:
+
+- [Markdown report](appsec-analyzer/juice-shop-standard/appsec-assessment-juice-shop-standard.md)
+- [HTML report](appsec-analyzer/juice-shop-standard/appsec-assessment-juice-shop-standard.html)
+- [Structured YAML](appsec-analyzer/juice-shop-standard/appsec-assessment-juice-shop-standard.yaml)
+- [SARIF](appsec-analyzer/juice-shop-standard/appsec-assessment-juice-shop-standard.sarif.json)
+- Diagrams `.figure1.svg`, `.figure1b.svg`, `.figure2.svg` and their `-dark.svg` variants
+- [Verification report](appsec-analyzer/juice-shop-standard/verification-juice-shop-standard.md)
+  and [verification YAML](appsec-analyzer/juice-shop-standard/verification-juice-shop-standard.yaml)
+- [Run record](appsec-analyzer/juice-shop-standard/run-juice-shop-standard.json)
+  with the command line, timings, and cost
+
+The annotated report variants, console logs, and per-diagram SVG extracts of
+the run are not included.
+
 ## Assessment depths
 
 Coverage, cost, and runtime of each depth are described under

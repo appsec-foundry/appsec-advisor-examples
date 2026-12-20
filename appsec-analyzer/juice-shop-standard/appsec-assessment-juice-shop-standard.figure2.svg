@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="695" viewBox="0 0 1330 695" font-family="Helvetica, Arial, sans-serif" data-figure2-version="2" data-glyphs="1 2 3 4 5 6 7" role="img" aria-labelledby="f2-title"><title id="f2-title">Actors, attack routes, underlying weaknesses and impact</title><metadata id="figure2-data">{&quot;routes&quot;: [{&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Disclosure of customer information&quot;, &quot;component&quot;: &quot;C-04 · Authentication &amp; Session Surface&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-006&quot;, &quot;finding_ids&quot;: [&quot;F-006&quot;, &quot;F-007&quot;, &quot;F-030&quot;, &quot;F-033&quot;, &quot;F-034&quot;, &quot;F-035&quot;, &quot;F-042&quot;, &quot;F-062&quot;, &quot;F-063&quot;, &quot;F-081&quot;], &quot;number&quot;: 1, &quot;prerequisite&quot;: &quot;No account required&quot;, &quot;risk&quot;: &quot;Critical&quot;, &quot;route&quot;: &quot;Attacker POSTs /rest/user/login with an email value that terminates the string literal and comments out the password check.&quot;, &quot;title&quot;: &quot;Inject Input into Server Interpreters&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: false, &quot;weakness&quot;: &quot;Database access relies on concatenated queries (W-002)&quot;, &quot;weakness_ids&quot;: [&quot;W-002&quot;]}, {&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Unauthorized administration and changes to protected business data\nDisclosure of customer information&quot;, &quot;component&quot;: &quot;C-08 · Juice Shop Express Server&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-003&quot;, &quot;finding_ids&quot;: [&quot;F-003&quot;, &quot;F-004&quot;, &quot;F-013&quot;, &quot;F-025&quot;, &quot;F-031&quot;, &quot;F-043&quot;, &quot;F-046&quot;, &quot;F-047&quot;, &quot;F-051&quot;, &quot;F-052&quot;, &quot;F-053&quot;, &quot;F-054&quot;, &quot;F-056&quot;, &quot;F-057&quot;, &quot;F-058&quot;, &quot;F-059&quot;, &quot;F-060&quot;, &quot;F-061&quot;, &quot;F-078&quot;, &quot;F-079&quot;, &quot;F-080&quot;, &quot;F-092&quot;, &quot;F-100&quot;, &quot;F-107&quot;, &quot;F-109&quot;, &quot;F-110&quot;, &quot;F-111&quot;, &quot;F-112&quot;, &quot;F-114&quot;, &quot;F-115&quot;, &quot;F-116&quot;], &quot;number&quot;: 2, &quot;prerequisite&quot;: &quot;No account required&quot;, &quot;risk&quot;: &quot;High&quot;, &quot;route&quot;: &quot;Authenticated users can act on other users&#x27; baskets because handlers look up by id only, behind isAuthorized and appendUserId, which only prove login. At routes/basket.ts:19, GET /rest/basket/:id returns any basket and its products by path id; the user-id comparison there only flags a challenge. At routes/basketItems.ts:68, PUT /api/BasketItems/:id loads the item by id only and accepts a foreign BasketId in the body, so the item can be changed or moved. At routes/order.ts:35, POST /rest/basket/:id/checkout loads the basket by id only, produces an order for the caller and empties the victim&#x27;s basket. At routes/coupon.ts:18, PUT /rest/basket/:id/coupon/:coupon finds the basket by primary key and updates its coupon without checking the owner. At routes/basketItems.ts:42, a JSON body with two BasketId keys passes the ownership check on the first (own) value while the last (victim&#x27;s) is saved, adding items to another user&#x27;s basket.&quot;, &quot;title&quot;: &quot;Bypass Authorization to Gain Access&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: false, &quot;weakness&quot;: &quot;Authorization is implemented route by route (W-006)&quot;, &quot;weakness_ids&quot;: [&quot;W-006&quot;]}, {&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Service disruption or compromise of application data&quot;, &quot;component&quot;: &quot;C-08 · Juice Shop Express Server&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-008&quot;, &quot;finding_ids&quot;: [&quot;F-008&quot;, &quot;F-049&quot;, &quot;F-050&quot;], &quot;number&quot;: 3, &quot;prerequisite&quot;: &quot;No account required&quot;, &quot;risk&quot;: &quot;Critical&quot;, &quot;route&quot;: &quot;Register and log in, then POST /profile with username set to a #{...} expression that spawns a shell command.&quot;, &quot;title&quot;: &quot;Profile username evaluated as server code&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: false, &quot;weakness&quot;: &quot;Application data crosses into executable code (W-001)&quot;, &quot;weakness_ids&quot;: [&quot;W-001&quot;]}, {&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Unauthorized administration and changes to protected business data\nCustomer account misuse and disclosure of private account data&quot;, &quot;component&quot;: &quot;C-08 · Juice Shop Express Server&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-024&quot;, &quot;finding_ids&quot;: [&quot;F-014&quot;, &quot;F-016&quot;, &quot;F-019&quot;, &quot;F-024&quot;, &quot;F-036&quot;, &quot;F-037&quot;, &quot;F-045&quot;, &quot;F-067&quot;, &quot;F-090&quot;], &quot;number&quot;: 4, &quot;prerequisite&quot;: &quot;No account required&quot;, &quot;risk&quot;: &quot;High&quot;, &quot;route&quot;: &quot;POST /rest/passkey/login-options with the victim email to get a ceremony token and the victim credential ID.&quot;, &quot;title&quot;: &quot;Bypass or Forge Authentication&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: false, &quot;weakness&quot;: &quot;Authentication relies on hand-rolled token verification (W-003)&quot;, &quot;weakness_ids&quot;: [&quot;W-003&quot;]}, {&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Disclosure of customer information&quot;, &quot;component&quot;: &quot;C-08 · Juice Shop Express Server&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-029&quot;, &quot;finding_ids&quot;: [&quot;F-028&quot;, &quot;F-029&quot;, &quot;F-040&quot;, &quot;F-041&quot;, &quot;F-048&quot;, &quot;F-089&quot;, &quot;F-091&quot;, &quot;F-094&quot;, &quot;F-095&quot;, &quot;F-096&quot;, &quot;F-097&quot;], &quot;number&quot;: 5, &quot;prerequisite&quot;: &quot;No account required&quot;, &quot;risk&quot;: &quot;High&quot;, &quot;route&quot;: &quot;POST /file-upload has no authentication. At routes/fileUpload.ts:34 extractZipBuffer builds the write path from entry.path (&#x27;uploads/complaints/&#x27; + fileName), and its guard absolutePath.includes(path.resolve(&#x27;.&#x27;)) passes for any path under the working directory. A zip with entries like ../../ftp/legal.md overwrites application files such as ftp content. The file type allow-list never rejects uploads. Only a 200 KB memory upload limit applies.&quot;, &quot;title&quot;: &quot;Access Exposed Data and Secrets&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: false, &quot;weakness&quot;: &quot;Input handling lacks enforced boundary validation (W-004)&quot;, &quot;weakness_ids&quot;: [&quot;W-004&quot;]}, {&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Customer account misuse and disclosure of private account data&quot;, &quot;component&quot;: &quot;C-05 · Angular Frontend&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-027&quot;, &quot;finding_ids&quot;: [&quot;F-002&quot;, &quot;F-005&quot;, &quot;F-026&quot;, &quot;F-027&quot;, &quot;F-068&quot;, &quot;F-069&quot;, &quot;F-070&quot;, &quot;F-071&quot;, &quot;F-072&quot;], &quot;number&quot;: 6, &quot;prerequisite&quot;: &quot;No account required; Victim interaction required&quot;, &quot;risk&quot;: &quot;High&quot;, &quot;route&quot;: &quot;An attacker sends a victim a link whose q parameter holds HTML or script. The component marks it as trusted HTML and renders it with innerHTML, so the script runs in the victim&#x27;s session and can read the JWT in localStorage.&quot;, &quot;title&quot;: &quot;Inject Scripts into Victim Browsers&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: true, &quot;weakness&quot;: &quot;Frontend rendering lacks enforced output encoding (W-008)&quot;, &quot;weakness_ids&quot;: [&quot;W-008&quot;]}, {&quot;actor&quot;: &quot;Internet Attacker&quot;, &quot;actor_note&quot;: &quot;2 roles; access details in Identified Actors&quot;, &quot;actor_slug&quot;: &quot;internet-anon&quot;, &quot;business_harm&quot;: &quot;Customer account misuse and disclosure of private account data&quot;, &quot;component&quot;: &quot;C-05 · Angular Frontend&quot;, &quot;consequence&quot;: &quot;Technical consequence not established.&quot;, &quot;finding_id&quot;: &quot;F-020&quot;, &quot;finding_ids&quot;: [&quot;F-020&quot;, &quot;F-073&quot;, &quot;F-074&quot;, &quot;F-075&quot;], &quot;number&quot;: 7, &quot;prerequisite&quot;: &quot;No account required; Victim interaction required&quot;, &quot;risk&quot;: &quot;High&quot;, &quot;route&quot;: &quot;The Google login at frontend/src/app/login/login.component.ts:173 requests response_type=token with no state, nonce, or PKCE, and the token returns in the URL fragment. The callback route accepts any URL containing #access_token=. An attacker can make a victim&#x27;s browser complete a login with the attacker&#x27;s or a stolen token (login CSRF), signing the victim into that account, or replay a leaked fragment token. The client&#x27;s redirect URI allowlist (lines 84-91) does not bind the response to the session.&quot;, &quot;title&quot;: &quot;Abuse Cross-Site Requests&quot;, &quot;unproven&quot;: false, &quot;victim&quot;: true, &quot;weakness&quot;: &quot;OAuth sign-in requests are not bound to the user&#x27;s browser session (W-007)&quot;, &quot;weakness_ids&quot;: [&quot;W-007&quot;]}], &quot;schema_version&quot;: 2}</metadata><rect width="1330" height="695" fill="#ffffff"/><defs><marker id="f2-attack" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3453f"/></marker><marker id="f2-consequence" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker></defs><text x="24" y="22" font-size="13" fill="#334d6e" font-weight="bold" >Threat Actors</text>
+<text x="248" y="22" font-size="13" fill="#334d6e" font-weight="bold" >Attack Route</text>
+<text x="622" y="22" font-size="13" fill="#334d6e" font-weight="bold" >Underlying Weakness</text>
+<text x="966" y="22" font-size="13" fill="#334d6e" font-weight="bold" >Impact (group)</text>
+<g data-route-number="1" data-finding-id="F-006" data-weakness-ids="W-002">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Inject Input into Server Interpreters
+Attacker POSTs /rest/user/login with an email value that terminates the string literal and comments out the password check.
+C-04 · Authentication &amp; Session Surface
+No account required
+Database access relies on concatenated queries (W-002)
+Technical consequence not established.
+Disclosure of customer information</title>
+<rect x="248" y="42" width="320" height="73" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="65.0" font-size="13" fill="#1f2937" font-weight="bold" >Inject Input into Server</text>
+<text x="264" y="82.0" font-size="13" fill="#1f2937" font-weight="bold" >Interpreters</text>
+<text x="264" y="99.0" font-size="13" fill="#6b7280" font-weight="normal" >F-006 · no account</text>
+<rect x="622" y="42" width="290" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="65.0" font-size="13" fill="#334d6e" font-weight="bold" >Database access relies on</text>
+<text x="638" y="82.0" font-size="13" fill="#334d6e" font-weight="bold" >concatenated queries</text>
+<text x="638" y="99.0" font-size="13" fill="#6b7280" font-weight="normal" >(W-002)</text>
+<rect x="966" y="42" width="340" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="82.0" font-size="13" fill="#334d6e" font-weight="bold" >Disclosure of customer information</text>
+<path d="M194 78.5 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M568 78.5 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 78.5 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="78.5" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="82.5" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="1">1</text>
+</g>
+<g data-route-number="2" data-finding-id="F-003" data-weakness-ids="W-006">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Bypass Authorization to Gain Access
+Authenticated users can act on other users&#x27; baskets because handlers look up by id only, behind isAuthorized and appendUserId, which only prove login. At routes/basket.ts:19, GET /rest/basket/:id returns any basket and its products by path id; the user-id comparison there only flags a challenge. At routes/basketItems.ts:68, PUT /api/BasketItems/:id loads the item by id only and accepts a foreign BasketId in the body, so the item can be changed or moved. At routes/order.ts:35, POST /rest/basket/:id/checkout loads the basket by id only, produces an order for the caller and empties the victim&#x27;s basket. At routes/coupon.ts:18, PUT /rest/basket/:id/coupon/:coupon finds the basket by primary key and updates its coupon without checking the owner. At routes/basketItems.ts:42, a JSON body with two BasketId keys passes the ownership check on the first (own) value while the last (victim&#x27;s) is saved, adding items to another user&#x27;s basket.
+C-08 · Juice Shop Express Server
+No account required
+Authorization is implemented route by route (W-006)
+Technical consequence not established.
+Unauthorized administration and changes to protected business data
+Disclosure of customer information</title>
+<rect x="248" y="127" width="320" height="73" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="158.5" font-size="13" fill="#1f2937" font-weight="bold" >Bypass Authorization to Gain Access</text>
+<text x="264" y="175.5" font-size="13" fill="#6b7280" font-weight="normal" >F-003 · no account</text>
+<rect x="622" y="127" width="290" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="150.0" font-size="13" fill="#334d6e" font-weight="bold" >Authorization is implemented</text>
+<text x="638" y="167.0" font-size="13" fill="#334d6e" font-weight="bold" >route by route</text>
+<text x="638" y="184.0" font-size="13" fill="#6b7280" font-weight="normal" >(W-006)</text>
+<rect x="966" y="127" width="340" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="150.0" font-size="13" fill="#334d6e" font-weight="bold" >Unauthorized administration and</text>
+<text x="982" y="167.0" font-size="13" fill="#334d6e" font-weight="bold" >changes to protected business data</text>
+<text x="982" y="184.0" font-size="13" fill="#334d6e" font-weight="bold" >Disclosure of customer information</text>
+<path d="M194 163.5 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M568 163.5 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 163.5 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="163.5" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="167.5" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="2">2</text>
+</g>
+<g data-route-number="3" data-finding-id="F-008" data-weakness-ids="W-001">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Profile username evaluated as server code
+Register and log in, then POST /profile with username set to a #{...} expression that spawns a shell command.
+C-08 · Juice Shop Express Server
+No account required
+Application data crosses into executable code (W-001)
+Technical consequence not established.
+Service disruption or compromise of application data</title>
+<rect x="248" y="212" width="320" height="73" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="235.0" font-size="13" fill="#1f2937" font-weight="bold" >Profile username evaluated as server</text>
+<text x="264" y="252.0" font-size="13" fill="#1f2937" font-weight="bold" >code</text>
+<text x="264" y="269.0" font-size="13" fill="#6b7280" font-weight="normal" >F-008 · no account</text>
+<rect x="622" y="212" width="290" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="235.0" font-size="13" fill="#334d6e" font-weight="bold" >Application data crosses into</text>
+<text x="638" y="252.0" font-size="13" fill="#334d6e" font-weight="bold" >executable code</text>
+<text x="638" y="269.0" font-size="13" fill="#6b7280" font-weight="normal" >(W-001)</text>
+<rect x="966" y="212" width="340" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="243.5" font-size="13" fill="#334d6e" font-weight="bold" >Service disruption or compromise of</text>
+<text x="982" y="260.5" font-size="13" fill="#334d6e" font-weight="bold" >application data</text>
+<path d="M194 248.5 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M568 248.5 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 248.5 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="248.5" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="252.5" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="3">3</text>
+</g>
+<g data-route-number="4" data-finding-id="F-024" data-weakness-ids="W-003">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Bypass or Forge Authentication
+POST /rest/passkey/login-options with the victim email to get a ceremony token and the victim credential ID.
+C-08 · Juice Shop Express Server
+No account required
+Authentication relies on hand-rolled token verification (W-003)
+Technical consequence not established.
+Unauthorized administration and changes to protected business data
+Customer account misuse and disclosure of private account data</title>
+<rect x="248" y="297" width="320" height="90" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="337.0" font-size="13" fill="#1f2937" font-weight="bold" >Bypass or Forge Authentication</text>
+<text x="264" y="354.0" font-size="13" fill="#6b7280" font-weight="normal" >F-024 · no account</text>
+<rect x="622" y="297" width="290" height="90" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="328.5" font-size="13" fill="#334d6e" font-weight="bold" >Authentication relies on</text>
+<text x="638" y="345.5" font-size="13" fill="#334d6e" font-weight="bold" >hand-rolled token verification</text>
+<text x="638" y="362.5" font-size="13" fill="#6b7280" font-weight="normal" >(W-003)</text>
+<rect x="966" y="297" width="340" height="90" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="320.0" font-size="13" fill="#334d6e" font-weight="bold" >Unauthorized administration and</text>
+<text x="982" y="337.0" font-size="13" fill="#334d6e" font-weight="bold" >changes to protected business data</text>
+<text x="982" y="354.0" font-size="13" fill="#334d6e" font-weight="bold" >Customer account misuse and</text>
+<text x="982" y="371.0" font-size="13" fill="#334d6e" font-weight="bold" >disclosure of private account data</text>
+<path d="M194 342.0 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M568 342.0 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 342.0 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="342.0" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="346.0" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="4">4</text>
+</g>
+<g data-route-number="5" data-finding-id="F-029" data-weakness-ids="W-004">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Access Exposed Data and Secrets
+POST /file-upload has no authentication. At routes/fileUpload.ts:34 extractZipBuffer builds the write path from entry.path (&#x27;uploads/complaints/&#x27; + fileName), and its guard absolutePath.includes(path.resolve(&#x27;.&#x27;)) passes for any path under the working directory. A zip with entries like ../../ftp/legal.md overwrites application files such as ftp content. The file type allow-list never rejects uploads. Only a 200 KB memory upload limit applies.
+C-08 · Juice Shop Express Server
+No account required
+Input handling lacks enforced boundary validation (W-004)
+Technical consequence not established.
+Disclosure of customer information</title>
+<rect x="248" y="399" width="320" height="73" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="430.5" font-size="13" fill="#1f2937" font-weight="bold" >Access Exposed Data and Secrets</text>
+<text x="264" y="447.5" font-size="13" fill="#6b7280" font-weight="normal" >F-029 · no account</text>
+<rect x="622" y="399" width="290" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="422.0" font-size="13" fill="#334d6e" font-weight="bold" >Input handling lacks enforced</text>
+<text x="638" y="439.0" font-size="13" fill="#334d6e" font-weight="bold" >boundary validation</text>
+<text x="638" y="456.0" font-size="13" fill="#6b7280" font-weight="normal" >(W-004)</text>
+<rect x="966" y="399" width="340" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="439.0" font-size="13" fill="#334d6e" font-weight="bold" >Disclosure of customer information</text>
+<path d="M194 435.5 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M568 435.5 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 435.5 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="435.5" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="439.5" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="5">5</text>
+</g>
+<g data-route-number="6" data-finding-id="F-027" data-weakness-ids="W-008">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Inject Scripts into Victim Browsers
+An attacker sends a victim a link whose q parameter holds HTML or script. The component marks it as trusted HTML and renders it with innerHTML, so the script runs in the victim&#x27;s session and can read the JWT in localStorage.
+C-05 · Angular Frontend
+No account required; Victim interaction required
+Frontend rendering lacks enforced output encoding (W-008)
+Technical consequence not established.
+Customer account misuse and disclosure of private account data</title>
+<rect x="248" y="484" width="320" height="73" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="507.0" font-size="13" fill="#1f2937" font-weight="bold" >Inject Scripts into Victim Browsers</text>
+<text x="264" y="524.0" font-size="13" fill="#6b7280" font-weight="normal" >F-027 · no account · victim</text>
+<text x="264" y="541.0" font-size="13" fill="#6b7280" font-weight="normal" >interaction</text>
+<rect x="622" y="484" width="290" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="507.0" font-size="13" fill="#334d6e" font-weight="bold" >Frontend rendering lacks</text>
+<text x="638" y="524.0" font-size="13" fill="#334d6e" font-weight="bold" >enforced output encoding</text>
+<text x="638" y="541.0" font-size="13" fill="#6b7280" font-weight="normal" >(W-008)</text>
+<rect x="966" y="484" width="340" height="73" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="515.5" font-size="13" fill="#334d6e" font-weight="bold" >Customer account misuse and</text>
+<text x="982" y="532.5" font-size="13" fill="#334d6e" font-weight="bold" >disclosure of private account data</text>
+<path d="M194 520.5 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)" stroke-dasharray="5 4"/>
+<path d="M568 520.5 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 520.5 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="520.5" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="524.5" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="6">6</text>
+</g>
+<g data-route-number="7" data-finding-id="F-020" data-weakness-ids="W-007">
+<title>Internet Attacker
+2 roles; access details in Identified Actors
+Abuse Cross-Site Requests
+The Google login at frontend/src/app/login/login.component.ts:173 requests response_type=token with no state, nonce, or PKCE, and the token returns in the URL fragment. The callback route accepts any URL containing #access_token=. An attacker can make a victim&#x27;s browser complete a login with the attacker&#x27;s or a stolen token (login CSRF), signing the victim into that account, or replay a leaked fragment token. The client&#x27;s redirect URI allowlist (lines 84-91) does not bind the response to the session.
+C-05 · Angular Frontend
+No account required; Victim interaction required
+OAuth sign-in requests are not bound to the user&#x27;s browser session (W-007)
+Technical consequence not established.
+Customer account misuse and disclosure of private account data</title>
+<rect x="248" y="569" width="320" height="90" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" data-column="1"/>
+<text x="264" y="600.5" font-size="13" fill="#1f2937" font-weight="bold" >Abuse Cross-Site Requests</text>
+<text x="264" y="617.5" font-size="13" fill="#6b7280" font-weight="normal" >F-020 · no account · victim</text>
+<text x="264" y="634.5" font-size="13" fill="#6b7280" font-weight="normal" >interaction</text>
+<rect x="622" y="569" width="290" height="90" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="2"/>
+<text x="638" y="592.0" font-size="13" fill="#334d6e" font-weight="bold" >OAuth sign-in requests are not</text>
+<text x="638" y="609.0" font-size="13" fill="#334d6e" font-weight="bold" >bound to the user&#x27;s browser</text>
+<text x="638" y="626.0" font-size="13" fill="#334d6e" font-weight="bold" >session</text>
+<text x="638" y="643.0" font-size="13" fill="#6b7280" font-weight="normal" >(W-007)</text>
+<rect x="966" y="569" width="340" height="90" rx="7" fill="#f3f6fa" stroke="#4f6d9c" stroke-width="1.4" data-column="3"/>
+<text x="982" y="609.0" font-size="13" fill="#334d6e" font-weight="bold" >Customer account misuse and</text>
+<text x="982" y="626.0" font-size="13" fill="#334d6e" font-weight="bold" >disclosure of private account data</text>
+<path d="M194 614.0 H246" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)" stroke-dasharray="5 4"/>
+<path d="M568 614.0 H620" fill="none" stroke="#b3453f" stroke-width="1.8" marker-end="url(#f2-attack)"/>
+<path d="M912 614.0 H964" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#f2-consequence)" stroke-dasharray="5 4"/>
+<circle cx="221.0" cy="614.0" r="10" fill="#b3453f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="221.0" y="618.0" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" data-badge-number="7">7</text>
+</g>
+<g data-actor-card="internet-anon" data-actor-victim="false" data-actor-routes="1 2 3 4 5">
+<rect x="24" y="42" width="170" height="430" rx="7" fill="#fbf6f6" stroke="#a04d4a" stroke-width="1.4" data-column="0"/>
+<text x="40" y="252.0" font-size="13" fill="#b3453f" font-weight="bold" >Internet</text>
+<text x="40" y="269.0" font-size="13" fill="#b3453f" font-weight="bold" >Attacker</text>
+</g>
+<g data-actor-card="internet-anon" data-actor-victim="true" data-actor-routes="6 7">
+<rect x="24" y="484" width="170" height="175" rx="7" fill="#fbf6f6" stroke="#a04d4a" stroke-width="1.4" data-column="0"/>
+<text x="40" y="558.0" font-size="13" fill="#b3453f" font-weight="bold" >Internet</text>
+<text x="40" y="575.0" font-size="13" fill="#b3453f" font-weight="bold" >Attacker</text>
+<text x="40" y="592.0" font-size="13" fill="#6b7280" font-weight="normal" >via a victim</text>
+</g></svg>

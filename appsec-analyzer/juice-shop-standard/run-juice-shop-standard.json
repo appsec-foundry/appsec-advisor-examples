@@ -1,0 +1,164 @@
+{
+  "target": {
+    "name": "juice-shop",
+    "repo": "https://github.com/juice-shop/juice-shop.git",
+    "branch": "unknown",
+    "commit": "2ce4a9b3f6eabb27affe2cdb80cee71958142ac2"
+  },
+  "depth": "standard",
+  "analyzer": {
+    "branch": "dev",
+    "commit": "125e6e135d663d9954043876015df0a8d975c173",
+    "version": "appsec-analyzer 125e6e13 (2026-12-20 11:31 CET) [dev]",
+    "image": "appsec-analyzer-suite:125e6e135d66"
+  },
+  "app": {
+    "compose": "apps/juice-shop/compose.yaml",
+    "image": "bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09"
+  },
+  "budget_usd": 30,
+  "profile": "claude",
+  "command": [
+    "appsec-analyzer",
+    "assess",
+    "--repo",
+    "https://github.com/juice-shop/juice-shop.git",
+    "--output",
+    "/home/runner/work/appsec-analyzer-test/appsec-analyzer-test/.work/runs/juice-shop/standard/20261220-120639/assessment",
+    "--profile",
+    "claude",
+    "--assessment-depth",
+    "standard",
+    "--budget",
+    "30",
+    "--non-interactive",
+    "--console-log",
+    "color",
+    "--slug",
+    "juice-shop-standard",
+    "--show-costs",
+    "--sarif",
+    "--html",
+    "--base-url",
+    "http://app:3000",
+    "--expected-exposure",
+    "internal"
+  ],
+  "started": "2026-12-20T12:06:53+00:00",
+  "finished": "2026-12-20T12:48:19+00:00",
+  "duration_seconds": 2485,
+  "run_id": "assessment-3e8000141eb51b91abbb9dba29a99e80",
+  "summary": [
+    "Security assessment of juice-shop written in 41m · standard · claude-sonnet-5-5",
+    "Verdict: 🔴 critical security concerns",
+    "Findings: 110 · Critical 4 · High 48 · Medium 58",
+    "Risks: 54 · Critical 3 · High 28 · Medium 23",
+    "Mitigations: 127 · 6 fix first (P1) · 43 P2 · 78 P3",
+    "Abuse cases: 8 confirmed · 2 partially blocked · 3 unresolved",
+    "Cost: ≈ USD 18.54 at API prices · 175 model calls · 8.7M tokens (3.4M cache reads, 4.4M cache writes)"
+  ],
+  "phases": [
+    {
+      "name": "Reconnaissance",
+      "seconds": 59,
+      "usd": 0.17
+    },
+    {
+      "name": "Architecture",
+      "seconds": 94,
+      "usd": null
+    },
+    {
+      "name": "Trust boundaries",
+      "seconds": 110,
+      "usd": null
+    },
+    {
+      "name": "Controls",
+      "seconds": 55,
+      "usd": null
+    },
+    {
+      "name": "Threat analysis",
+      "seconds": 1273,
+      "usd": null
+    },
+    {
+      "name": "Consolidation",
+      "seconds": 428,
+      "usd": null
+    },
+    {
+      "name": "Abuse cases",
+      "seconds": 47,
+      "usd": 0.85
+    },
+    {
+      "name": "Finalization",
+      "seconds": 393,
+      "usd": null
+    }
+  ],
+  "deliverables": [
+    "README.md",
+    "appsec-assessment-juice-shop-standard.figure1-dark.svg",
+    "appsec-assessment-juice-shop-standard.figure1.svg",
+    "appsec-assessment-juice-shop-standard.figure1b-dark.svg",
+    "appsec-assessment-juice-shop-standard.figure1b.svg",
+    "appsec-assessment-juice-shop-standard.figure2-dark.svg",
+    "appsec-assessment-juice-shop-standard.figure2.svg",
+    "appsec-assessment-juice-shop-standard.html",
+    "appsec-assessment-juice-shop-standard.md",
+    "appsec-assessment-juice-shop-standard.sarif.json",
+    "appsec-assessment-juice-shop-standard.yaml",
+    "appsec-assessment.figure1-dark.svg",
+    "appsec-assessment.figure1.svg",
+    "appsec-assessment.figure1b-dark.svg",
+    "appsec-assessment.figure1b.svg",
+    "appsec-assessment.figure2-dark.svg",
+    "appsec-assessment.figure2.svg",
+    "appsec-assessment.html",
+    "appsec-assessment.md",
+    "appsec-assessment.sarif.json",
+    "appsec-assessment.yaml"
+  ],
+  "exports": [
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-001.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-002.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-003.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-004.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-005.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-006.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-B-007.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-T-001.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-T-002.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-T-004.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-T-005.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-T-006.svg",
+    "appsec-assessment-juice-shop-standard.abuse-case-AC-T-007.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-005.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-006.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-007.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-008.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-026.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-027.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-028.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-029.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-033.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-034.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-035.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-048.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-049.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-050.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-062.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-063.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-068.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-069.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-070.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-071.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-072.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-081.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-094.svg",
+    "appsec-assessment-juice-shop-standard.data-flow-F-095.svg"
+  ]
+}
